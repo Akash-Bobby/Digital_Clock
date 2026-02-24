@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time</title>
+    <style>
+
+        body{
+            height: 100vh;
+            width: auto;
+            background-color: antiquewhite;
+            display: flex;
+            justify-content: start;
+            align-items: center;
+            background-image: url("https://png.pngtree.com/thumb_back/fh260/background/20231003/pngtree-3d-illustration-of-a-sandglass-image_13545473.png");
+            background-size: cover;
+           
+        }
+        .time-box{
+            height: 250px;
+            width: 300px;
+            background-color: transparent;
+            
+            color: rgb(63, 134, 114);
+            text-align: center;
+           
+        }
+
+    </style>
+</head>
+<body>
+    <div class="time-box">
+        <h2 id="time"> HH : mm : sec</h2>
+        <h2 id="day">  Day , month , year</h2>
+
+    </div>
+
+    <script>
+        function clock(){
+
+            setInterval(()=>{
+
+            let time=document.getElementById("time");
+            let day=document.getElementById("day");
+
+            let date=new Date();
+
+            let h=date.getHours();
+            let m=date.getMinutes();
+            let s=date.getSeconds();
+
+            h =h%12 || 12;
+
+            let hh= h<10 ? "0"+h : h;
+            let mm= m<10 ? "0"+m : m;
+            let sec=s<10 ? "0"+s : s;
+
+            time.innerText=` ${hh} : ${mm} : ${sec}`;
+
+            let days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+            let months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sept","Oct","Nov","Dec"];
+
+            day.innerText=`${days[date.getDay()-1]} ${date.getDate()} ${months[date.getMonth()]}  ${date.getFullYear()}` ;
+
+            },1000)
+
+        }
+
+        clock();
+
+
+    </script>
+    
+</body>
+</html>
